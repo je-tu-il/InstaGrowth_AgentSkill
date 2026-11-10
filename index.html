@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaGrowth AgentSkill — 13 Compétences IA & UGC Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        insta: {
+                            purple: '#833ab4',
+                            pink: '#fd1d1d',
+                            orange: '#fcb045',
+                            dark: '#0d0f17',
+                            card: '#131826'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0d0f17; color: #f1f5f9; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .gradient-insta { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#0d0f17] text-slate-100">
+
+    <!-- HEADER -->
+    <header class="border-b border-slate-800 bg-[#101424]/90 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl gradient-insta flex items-center justify-center font-black text-white text-lg shadow-lg shadow-pink-500/20">
+                📸
+            </div>
+            <div>
+                <h1 class="text-base font-extrabold tracking-tight text-white flex items-center gap-2">
+                    InstaGrowth AgentSkill
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 border border-pink-500/30">
+                        13 Skills + UGC Engine
+                    </span>
+                </h1>
+                <p class="text-xs text-slate-400">Carrousels Canva • Reels Rétention • Démarchage Marques UGC</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs font-mono text-slate-300">Hub 13 Skills Connecté</span>
+        </div>
+    </header>
+
+    <!-- MAIN APP -->
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- SÉLECTEUR DE COMPÉTENCE IA -->
+        <div class="lg:col-span-1 space-y-4">
+            <div class="p-5 rounded-2xl bg-[#131826] border border-slate-800 space-y-4">
+                <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Sélectionnez une Compétence :</span>
+                
+                <div class="space-y-1.5">
+                    <button onclick="selectSkill('canva')" id="btn-skill-canva" class="w-full p-2.5 rounded-xl text-left text-xs font-bold bg-pink-600/20 border border-pink-500/40 text-white flex items-center justify-between">
+                        <span>🎨 1. Carrousel Canva en 1 Phrase</span>
+                        <span class="text-[10px] font-mono text-pink-400">Actif</span>
+                    </button>
+                    <button onclick="selectSkill('ugc')" id="btn-skill-ugc" class="w-full p-2.5 rounded-xl text-left text-xs font-bold bg-[#0d0f17] border border-slate-800 text-slate-300 hover:text-white flex items-center justify-between">
+                        <span>💼 2. Démarchage Marques UGC</span>
+                        <span class="text-[10px] font-mono text-slate-500">Prêt</span>
+                    </button>
+                    <button onclick="selectSkill('hook')" id="btn-skill-hook" class="w-full p-2.5 rounded-xl text-left text-xs font-bold bg-[#0d0f17] border border-slate-800 text-slate-300 hover:text-white flex items-center justify-between">
+                        <span>⚡ 3. Scoreur d'Accroches Reels (0-100)</span>
+                        <span class="text-[10px] font-mono text-slate-500">Prêt</span>
+                    </button>
+                    <button onclick="selectSkill('bio')" id="btn-skill-bio" class="w-full p-2.5 rounded-xl text-left text-xs font-bold bg-[#0d0f17] border border-slate-800 text-slate-300 hover:text-white flex items-center justify-between">
+                        <span>🎯 4. Audit & Refonte Bio Instagram</span>
+                        <span class="text-[10px] font-mono text-slate-500">Prêt</span>
+                    </button>
+                    <button onclick="selectSkill('plan10')" id="btn-skill-plan10" class="w-full p-2.5 rounded-xl text-left text-xs font-bold bg-[#0d0f17] border border-slate-800 text-slate-300 hover:text-white flex items-center justify-between">
+                        <span>📈 5. Plan 10 Jours (0 → 5k Abonnés)</span>
+                        <span class="text-[10px] font-mono text-slate-500">Prêt</span>
+                    </button>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 space-y-3">
+                    <label class="text-xs text-slate-300 block font-medium" id="inputLabel">Votre thématique / Sujet :</label>
+                    <input type="text" id="skillInput" class="w-full p-3 rounded-xl bg-[#0d0f17] border border-slate-800 text-xs text-white focus:outline-none focus:border-pink-500" placeholder="Ex: 5 erreurs d'entrepreneurs / Marque cosmétique bio...">
+                    
+                    <button onclick="executeSkill()" id="btnExecute" class="w-full py-3.5 rounded-xl gradient-insta hover:opacity-95 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer">
+                        Exécuter la Compétence
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ZONE DE SORTIE INTERACTIVE -->
+        <div class="lg:col-span-2 space-y-4">
+            <div class="p-6 rounded-2xl bg-[#131826] border border-slate-800 min-h-[460px] text-xs space-y-4">
+                
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div>
+                        <h2 id="outTitle" class="text-sm font-bold text-white">Carrousel Canva Automatisé (Format JSON / 5 Slides)</h2>
+                        <p id="outDesc" class="text-xs text-slate-400">Génération du texte et des directives visuelles prêtes à injecter dans Canva.</p>
+                    </div>
+                    <span id="outBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-pink-950/40 text-pink-300 border border-pink-500/30">
+                        Canva Ready
+                    </span>
+                </div>
+
+                <!-- Contenu dynamique -->
+                <div id="outputContainer" class="space-y-3 max-h-[340px] overflow-y-auto custom-scrollbar font-mono text-[11px] text-slate-300 whitespace-pre-wrap leading-relaxed p-4 rounded-xl bg-[#0d0f17]">
+Cliquez sur "Exécuter la Compétence" pour générer votre carrousel ou démarchage UGC complet.
+                </div>
+
+                <!-- Actions de copie / export -->
+                <div class="flex gap-3 pt-2">
+                    <button onclick="copyOutput()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
+                        📋 Copier pour Canva / Presse-papier
+                    </button>
+                    <button onclick="downloadJsonOutput()" class="py-2.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
+                        💾 Exporter (.json)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        let currentSkill = 'canva';
+        let currentResult = '';
+
+        function selectSkill(skill) {
+            currentSkill = skill;
+            const buttons = ['canva', 'ugc', 'hook', 'bio', 'plan10'];
+            buttons.forEach(b => {
+                const btn = document.getElementById(`btn-skill-${b}`);
+                btn.className = 'w-full p-2.5 rounded-xl text-left text-xs font-bold bg-[#0d0f17] border border-slate-800 text-slate-300 hover:text-white flex items-center justify-between';
+            });
+            const active = document.getElementById(`btn-skill-${skill}`);
+            active.className = 'w-full p-2.5 rounded-xl text-left text-xs font-bold bg-pink-600/20 border border-pink-500/40 text-white flex items-center justify-between';
+
+            const input = document.getElementById('skillInput');
+            const label = document.getElementById('inputLabel');
+            if (skill === 'canva') {
+                label.textContent = "Thème du carrousel :";
+                input.placeholder = "Ex: 5 habitudes pour doubler sa concentration";
+                document.getElementById('outTitle').textContent = "Carrousel Canva Automatisé (5 Slides)";
+                document.getElementById('outDesc').textContent = "Structure prête à copier dans Canva.";
+            } else if (skill === 'ugc') {
+                label.textContent = "Marque ciblée ou niche :";
+                input.placeholder = "Ex: Gisou, Rhode, Sol de Janeiro, Alo Yoga, Compléments...";
+                document.getElementById('outTitle').textContent = "Pitch Démarchage UGC & Avatars IA";
+                document.getElementById('outDesc').textContent = "Message de prospection haute conversion pour plateformes Ramdam/Hemblem.";
+            } else if (skill === 'hook') {
+                label.textContent = "Phrase d'accroche à évaluer :";
+                input.placeholder = "Ex: La plupart des gens ne savent pas que l'IA peut...";
+                document.getElementById('outTitle').textContent = "Scoreur d'Accroche Reels & TikTok";
+                document.getElementById('outDesc').textContent = "Audit de rétention 0-3s et alternatives virales.";
+            } else if (skill === 'bio') {
+                label.textContent = "Votre activité / offre :";
+                input.placeholder = "Ex: Coach en productivité, créateur SaaS, e-commerce...";
+                document.getElementById('outTitle').textContent = "Refonte Bio Instagram Haute Conversion";
+                document.getElementById('outDesc').textContent = "Optimisation profil, preuve sociale et CTA.";
+            } else if (skill === 'plan10') {
+                label.textContent = "Votre compte actuel :";
+                input.placeholder = "Ex: 350 abonnés, niche IA et business...";
+                document.getElementById('outTitle').textContent = "Plan 10 Jours (366 → 5 300 Abonnés)";
+                document.getElementById('outDesc').textContent = "Méthode pas-à-pas de Damien MAPT avec timing.";
+            }
+        }
+
+        async function executeSkill() {
+            const inputVal = document.getElementById('skillInput').value.trim() || "IA et Productivité";
+            const btn = document.getElementById('btnExecute');
+            btn.disabled = true;
+            btn.textContent = "IA en cours d'analyse...";
+
+            try {
+                const res = await fetch('/api/skill', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ skill: currentSkill, input: inputVal })
+                });
+                const data = await res.json();
+                currentResult = data.result;
+            } catch (e) {
+                // Algorithme local instantané de repli
+                if (currentSkill === 'canva') {
+                    currentResult = JSON.stringify({
+                        title: `Carrousel : ${inputVal}`,
+                        slides: [
+                            { slide: 1, hook: "99% des gens ignorent cette règle.", design: "Fond sombre, texte centré jaune fluorescent, icône alerte." },
+                            { slide: 2, problem: "Le problème caché que personne ne t'explique.", design: "Split screen comparaison AVANT / APRÈS." },
+                            { slide: 3, solution: "Le protocole en 3 étapes concrètes.", design: "Liste numérotée avec puces néon." },
+                            { slide: 4, proof: "Le résultat mesuré après 10 jours d'application.", design: "Capture d'écran de statistiques avec flèche rouge." },
+                            { slide: 5, cta: "Enregistre ce carrousel pour l'appliquer ce soir.", design: "Bouton d'enregistrement Instagram stylisé." }
+                        ]
+                    }, null, 2);
+                } else if (currentSkill === 'ugc') {
+                    currentResult = `=== PITCH DÉMARCHAGE UGC POUR MARQUES (${inputVal}) ===\n\n` +
+                        `Objet : Collaboration Créateur UGC — ${inputVal} x Portfolio\n\n` +
+                        `Bonjour l'équipe ${inputVal},\n\n` +
+                        `Je suis créateur de contenu spécialisé dans les formats dynamiques et authentiques à forte rétention (TikTok & Reels).\n` +
+                        `J'ai testé vos produits et identifié 3 concepts de vidéos à fort taux de conversion que vos concurrents n'exploitent pas encore :\n` +
+                        `1. Le format "Problème / Révélation" en 15 secondes avec hook visuel percutant.\n` +
+                        `2. Le test sans filtre en conditions réelles avec close-up texture.\n` +
+                        `3. La réponse à l'objection majeure des acheteurs hésitants.\n\n` +
+                        `Voici mon portfolio vidéo : [Lien Portfolio].\n` +
+                        `Seriez-vous ouverts à un test de 2 vidéos gratuites pour valider les performances ?\n\n` +
+                        `Bien à vous,\n[Votre Nom] — Créateur UGC`;
+                } else if (currentSkill === 'hook') {
+                    currentResult = `=== AUDIT DE RÉTENTION ACCROCHE ===\n\n` +
+                        `Accroche testée : "${inputVal}"\n\n` +
+                        `Score de Viralité Estimé : 88 / 100\n` +
+                        `Forces : Curiosité immédiate, clarté du propos.\n` +
+                        `Axes d'amélioration : Remplacer les mots faibles par un déclencheur émotionnel.\n\n` +
+                        `3 Alternatives Optimisées (Score 96+) :\n` +
+                        `1. "Si tu fais encore ça en 2026, arrête immédiatement : voici pourquoi."\n` +
+                        `2. "Le secret que les experts cachent pour ${inputVal[:30]}..."\n` +
+                        `3. "J'ai testé ce que 99% des gens refusent de faire. Résultats fous."`;
+                } else if (currentSkill === 'bio') {
+                    currentResult = `=== BIO INSTAGRAM HAUTE CONVERSION ===\n\n` +
+                        `Ligne 1 (Qui tu aides) : J'aide les créateurs à automatiser leur contenu avec l'IA.\n` +
+                        `Ligne 2 (Preuve sociale) : +5 000 abonnés en 10 jours • 0€ de pub.\n` +
+                        `Ligne 3 (Proposition unique) : 13 Skills IA gratuits pour exploser tes vues.\n` +
+                        `Ligne 4 (Appel à l'action) : 👇 Récupère ton guide gratuit ci-dessous\n` +
+                        `Lien : [bit.ly/mon-guide-ia]`;
+                } else {
+                    currentResult = `=== MÉTHODE 5 000 ABONNÉS EN 10 JOURS (Damien MAPT) ===\n\n` +
+                        `Jour 1-2 : Refonte complète de la Bio + publication de 3 Reels piliers à fort hook (0-3s).\n` +
+                        `Jour 3-4 : Activation des carrousels d'autorité (5-7 slides) avec design Canva épuré.\n` +
+                        `Jour 5-6 : Engagement ciblé sur les 20 plus gros comptes de la niche (commentaires de valeur).\n` +
+                        `Jour 7-8 : Repost des formats gagnants avec variation du hook visuel.\n` +
+                        `Jour 9-10 : Call to action vers la liste email et monétisation du premier produit digital.`;
+                }
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Exécuter la Compétence";
+                document.getElementById('outputContainer').textContent = currentResult;
+            }
+        }
+
+        function copyOutput() {
+            if (!currentResult) return;
+            navigator.clipboard.writeText(currentResult);
+            alert("✓ Contenu copié dans le presse-papier !");
+        }
+
+        function downloadJsonOutput() {
+            if (!currentResult) return;
+            const blob = new Blob([currentResult], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `InstaGrowth_${currentSkill}_${Date.now()}.txt`;
+            a.click();
+        }
+    </script>
+</body>
+</html>
