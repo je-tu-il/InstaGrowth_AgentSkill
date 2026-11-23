@@ -185,7 +185,11 @@ Cliquez sur "Exécuter la Compétence" pour générer votre carrousel ou démarc
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ skill: currentSkill, input: inputVal })
                 });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
+                if (typeof data?.result !== 'string' || !data.result.trim()) {
+                    throw new Error('Format de réponse inattendu');
+                }
                 currentResult = data.result;
             } catch (e) {
                 // Algorithme local instantané de repli
@@ -220,7 +224,7 @@ Cliquez sur "Exécuter la Compétence" pour générer votre carrousel ou démarc
                         `Axes d'amélioration : Remplacer les mots faibles par un déclencheur émotionnel.\n\n` +
                         `3 Alternatives Optimisées (Score 96+) :\n` +
                         `1. "Si tu fais encore ça en 2026, arrête immédiatement : voici pourquoi."\n` +
-                        `2. "Le secret que les experts cachent pour ${inputVal[:30]}..."\n` +
+                        `2. "Le secret que les experts cachent pour ${inputVal.slice(0, 30)}..."\n` +
                         `3. "J'ai testé ce que 99% des gens refusent de faire. Résultats fous."`;
                 } else if (currentSkill === 'bio') {
                     currentResult = `=== BIO INSTAGRAM HAUTE CONVERSION ===\n\n` +
