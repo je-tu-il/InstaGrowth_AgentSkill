@@ -28,12 +28,18 @@
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0d0f17; color: #f1f5f9; }
         .font-mono { font-family: 'JetBrains Mono', monospace; }
         .gradient-insta { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
-    </style>
+    .creator-header { flex-wrap: wrap; gap: .625rem; }
+.creator-header h1 { font-size: clamp(1.25rem, 4vw, 1.9rem); letter-spacing: -.04em; }
+.creator-workspace > * { min-width: 0; }
+.creator-workspace label { font: 600 .875rem/1.45 system-ui, sans-serif; text-transform: none; }
+.creator-workspace :where(button, input) { min-height: 44px; }
+.creator-workspace :where(button, input, a):focus-visible { outline: 2px solid #f2bee0; outline-offset: 3px; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0d0f17] text-slate-100">
 
     <!-- HEADER -->
-    <header class="border-b border-slate-800 bg-[#101424]/90 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+    <header class="creator-header border-b border-slate-800 bg-[#101424]/90 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
         <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl gradient-insta flex items-center justify-center font-black text-white text-lg shadow-lg shadow-pink-500/20">
                 📸
@@ -55,7 +61,7 @@
     </header>
 
     <!-- MAIN APP -->
-    <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <main class="creator-workspace flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         <!-- SÉLECTEUR DE COMPÉTENCE IA -->
         <div class="lg:col-span-1 space-y-4">
@@ -86,7 +92,7 @@
                 </div>
 
                 <div class="pt-3 border-t border-slate-800 space-y-3">
-                    <label class="text-xs text-slate-300 block font-medium" id="inputLabel">Votre thématique / Sujet :</label>
+                    <label class="text-xs text-slate-300 block font-medium" id="inputLabel" for="skillInput">Votre thématique / Sujet :</label>
                     <input type="text" id="skillInput" class="w-full p-3 rounded-xl bg-[#0d0f17] border border-slate-800 text-xs text-white focus:outline-none focus:border-pink-500" placeholder="Ex: 5 erreurs d'entrepreneurs / Marque cosmétique bio...">
                     
                     <button onclick="executeSkill()" id="btnExecute" class="w-full py-3.5 rounded-xl gradient-insta hover:opacity-95 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer">
